@@ -2,10 +2,10 @@ export interface User {
   id: string;
   name: string;
   email: string;
-  profilePhoto?: string;
+  photoURL?: string;
   title?: string;
   company?: string;
-  linkedInUrl?: string;
+  linkedin?: string;
   intro?: string;
 }
 
@@ -16,7 +16,3 @@ export type UserInfo = {
   profilePhoto: string;
   linkedInUrl: string;
 };
-
-export type UserTypes = User | UserInfo;
-
-export type UserSearchResult = User[] | UserInfo[] | User | UserInfo | null;

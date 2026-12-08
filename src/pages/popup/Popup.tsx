@@ -6,25 +6,17 @@ const Popup = () => {
   return (
     <div className="App">
       <header className="App-header">
-        <h1 className="App-title">INTROER</h1>
         <img src={logo} className="App-logo" alt="logo" />
-        <div className="mb-4">
-          <a
-            className="App-link"
-            href="chrome-extension://jjjhhhikdembmidfggagefoiecdogfoj/src/pages/options/index.html"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Settings
-          </a>
-        </div>
+        <p>
+          Edit <code>src/pages/popup/Popup.tsx</code> and save to reload.
+        </p>
         <a
           className="App-link"
-          href="https://forms.gle/aJBtDQiXvBfJaJHk9"
+          href="https://reactjs.org"
           target="_blank"
           rel="noopener noreferrer"
         >
-          Provide Feedback
+          Learn React!
         </a>
       </header>
     </div>

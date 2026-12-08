@@ -10,12 +10,12 @@ export interface AccountState {
   user: User | null;
 }
 
-const initialAccountState: AccountState = {
+const initialState: AccountState = {
   token: null,
   user: null,
 };
 
-export default function account(state = initialAccountState, action) {
+export default function account(state = initialState, action) {
   const { type, data } = action;
   switch (type) {
     case ACCOUNT_AUTH:

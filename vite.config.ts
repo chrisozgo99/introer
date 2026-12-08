@@ -51,7 +51,7 @@ export default defineConfig({
         options: resolve(pagesDir, "options", "index.html"),
       },
       watch: {
-        include: ["src/**", "vite.config.ts", "src/**/*.css"],
+        include: ["src/**", "vite.config.ts"],
         exclude: ["node_modules/**", "src/**/*.spec.ts"],
       },
       output: {
