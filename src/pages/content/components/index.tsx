@@ -79,16 +79,7 @@ const render = async () => {
   const initializeStore = async () => {
     const createReduxStore = async (preloadedState?: StatusState) => {
       const account = await chrome.storage.local.get().then((oldState) => {
-        if (
-          !oldState ||
-          !oldState.reduxed ||
-          !oldState.reduxed[2] ||
-          !oldState.reduxed[2].account
-        ) {
-          return;
-        } else {
-          return oldState.reduxed[2].account as RootState["account"];
-        }
+        return oldState.reduxed[2].account as RootState["account"];
       });
 
       await chrome.storage.local.clear();
@@ -111,6 +102,7 @@ const render = async () => {
   if (instantiate) {
     instantiate().then((storeInstance: Store) => {
       store = storeInstance;
+      console.log(store.getState());
       root.render(
         <Provider store={store}>
           <App store={store} />
@@ -160,7 +152,6 @@ const render = async () => {
         );
       }
     }
-
     if (store.getState().status.status === "makeIntro") {
       info.style.top = `${rect.top - 60}px`;
       info.style.left = `${rect.left - 45}px`;
@@ -195,6 +186,7 @@ const render = async () => {
 
     try {
       chrome.runtime.onMessage.addListener((request) => {
+        console.log(request.results);
         if (request.action === "searchIntrosResult" && request.search) {
           store.dispatch(
             statusUpdate({
@@ -224,6 +216,8 @@ const render = async () => {
     } catch (error) {
       console.log(error);
     }
+
+    console.log("successfully added event listener to compose button");
   }
 };
 

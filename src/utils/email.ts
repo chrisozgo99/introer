@@ -3,15 +3,7 @@ import { UserTypes } from "@src/types/user";
 export function generateSentence(user: UserTypes) {
   // User has written their own intro
   if ("intro" in user) {
-    const intro: string = user.intro;
-    if (intro.includes(user.name) && user.linkedInUrl) {
-      return intro.replace(
-        user.name,
-        `<a href="${user.linkedInUrl}" target="_blank">${user.name}</a>`
-      );
-    } else {
-      return intro;
-    }
+    return user.intro;
     // User has not written their own intro, but data is not coming from LinkedIn
   } else if ("email" in user) {
     return `${
@@ -34,6 +26,14 @@ export function generateEmailHTML(
   secondUser: UserTypes,
   name: string
 ) {
+  //   if (type === "name") {
+  //     firstUser = results[0].data[0];
+  //     secondUser = results[1].data[0];
+  //   } else if (type === "url") {
+  //     firstUser = results[0].data;
+  //     secondUser = results[1].data;
+  //   }
+
   const sentence1 = `${secondUser.name.split(" ")[0]} – ${generateSentence(
     firstUser
   )}`;
@@ -43,22 +43,8 @@ export function generateEmailHTML(
 
   // Upon receiving the result, render the result in the div nested inside the div with class editable
   const composeWindow = document.querySelector(".editable");
-  const signature = composeWindow?.querySelector(
-    'div[data-smartmail="gmail_signature"]'
-  );
-
-  const signaturePrefix = composeWindow?.querySelector(
-    'span[class="gmail_signature_prefix"]'
-  );
-
-  const signatureClone = signature ? signature.cloneNode(true) : null;
-  const signaturePrefixClone = signaturePrefix
-    ? signaturePrefix.cloneNode(true)
-    : null;
-
   if (composeWindow instanceof HTMLElement) {
-    composeWindow.innerHTML = "";
-
+    const innerHTML = composeWindow.innerHTML;
     const prependHTML = `
             <div>
               Hi ${firstUser.name.split(" ")[0]} and ${
@@ -95,23 +81,13 @@ export function generateEmailHTML(
             <div>
               Best,
             </div>
-            <div ${
-              !name || !name.split(" ")[0] ? `style="color: #E15A32"` : ""
-            }>
-              ${name && name.split(" ")[0] ? name.split(" ")[0] : "[Your Name]"}
-            </div>
             <div>
-              <br />
+              ${name.split(" ")[0]}
             </div>
           `;
-    composeWindow.innerHTML = prependHTML;
-    if (signaturePrefixClone) {
-      composeWindow.appendChild(signaturePrefixClone);
-    }
-    if (signatureClone) {
-      composeWindow.appendChild(signatureClone);
-    }
+    composeWindow.innerHTML = prependHTML + innerHTML;
 
+    // Add subject line
     const subjectLine = document.querySelector(".aoD.az6 input");
     if (subjectLine instanceof HTMLInputElement) {
       subjectLine.value = `Connecting ${firstUser.name} & ${secondUser.name}`;
