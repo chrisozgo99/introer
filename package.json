@@ -8,11 +8,11 @@
     "url": "https://github.com/chrisozgo99/introer"
   },
   "scripts": {
-    "build": "tsc --noEmit && vite build",
-    "build:watch": "cross-env __DEV__=true vite build --watch",
-    "build:hmr": "rollup --config utils/reload/rollup.config.ts",
+    "build": "node init && tsc --noEmit && vite build",
+    "build:watch": "node init && cross-env __DEV__=true vite build --watch",
+    "build:hmr": "node init && rollup --config utils/reload/rollup.config.ts",
     "wss": "node utils/reload/initReloadServer.js",
-    "dev": "npm run build:hmr && (run-p wss build:watch)",
+    "dev": "node init && npm run build:hmr && (run-p wss build:watch)",
     "test": "jest"
   },
   "type": "module",

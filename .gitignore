@@ -9,7 +9,6 @@
 
 # etc
 .DS_Store
-.env.local
 .idea
 
 # compiled
@@ -18,7 +17,4 @@ utils/reload/injections/*.js
 public/manifest.json
 
 # env
-.env
-branch_structure.json
-temp_auto_push.bat
-temp_interactive_push.bat
+config.bat
